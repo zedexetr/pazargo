@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PazarGo Demo | Trendyol Tarzı Arayüz</title>
+  <style>
+    :root{
+      --primary:#f27a1a;
+      --primary-dark:#e56a0c;
+      --bg:#f5f5f5;
+      --card:#ffffff;
+      --text:#1f1f1f;
+      --muted:#6f6f6f;
+      --border:#e8e8e8;
+      --green:#2e9f58;
+      --red:#d93025;
+      --shadow:0 8px 22px rgba(0,0,0,.06);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Arial, Helvetica, sans-serif;
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .top-strip{
+      background:#111;
+      color:#fff;
+      font-size:12px;
+      padding:8px 14px;
+      text-align:center;
+    }
+    .header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:#fff;
+      border-bottom:1px solid var(--border);
+    }
+    .header-inner{
+      max-width:1260px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:14px 16px;
+    }
+    .logo{
+      font-size:28px;
+      font-weight:800;
+      color:var(--primary);
+      white-space:nowrap;
+    }
+    .search{
+      flex:1;
+      display:flex;
+      align-items:center;
+      background:#f7f7f7;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:0 10px;
+      min-height:48px;
+    }
+    .search input{
+      flex:1;
+      border:none;
+      background:transparent;
+      outline:none;
+      font-size:15px;
+      padding:12px 8px;
+    }
+    .search button{
+      border:none;
+      background:var(--primary);
+      color:#fff;
+      border-radius:10px;
+      padding:10px 16px;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .header-actions{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      white-space:nowrap;
+    }
+    .action-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:10px 12px;
+      font-size:14px;
+      cursor:pointer;
+    }
+    .categories{
+      background:#fff;
+      border-bottom:1px solid var(--border);
+    }
+    .categories-inner{
+      max-width:1260px;
+      margin:0 auto;
+      padding:0 16px;
+      display:flex;
+      gap:18px;
+      overflow:auto;
+      scrollbar-width:none;
+    }
+    .categories-inner::-webkit-scrollbar{display:none}
+    .categories a{
+      display:inline-block;
+      padding:14px 0;
+      color:#444;
+      font-size:14px;
+      font-weight:600;
+      border-bottom:2px solid transparent;
+    }
+    .categories a:hover,
+    .categories a.active{
+      color:var(--primary);
+      border-color:var(--primary);
+    }
+    .container{
+      max-width:1260px;
+      margin:18px auto 40px;
+      padding:0 16px;
+    }
+    .hero{
+      display:grid;
+      grid-template-columns:1.35fr .65fr;
+      gap:16px;
+      margin-bottom:20px;
+    }
+    .hero-main{
+      background:linear-gradient(135deg, #fff0e3, #fff7ef 55%, #ffffff);
+      border-radius:20px;
+      padding:26px;
+      box-shadow:var(--shadow);
+      min-height:260px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+    }
+    .hero-text .tag{
+      display:inline-block;
+      background:#fff;
+      color:var(--primary);
+      font-weight:700;
+      font-size:12px;
+      border-radius:999px;
+      padding:8px 12px;
+      margin-bottom:12px;
+    }
+    .hero-text h1{
+      margin:0 0 10px;
+      font-size:36px;
+      line-height:1.1;
+    }
+    .hero-text p{
+      margin:0 0 16px;
+      color:var(--muted);
+      font-size:15px;
+      max-width:520px;
+      line-height:1.6;
+    }
+    .hero-text .cta{
+      display:inline-block;
+      background:var(--primary);
+      color:#fff;
+      padding:12px 18px;
+      border-radius:12px;
+      font-weight:700;
+    }
+    .hero-visual{
+      width:230px;
+      height:210px;
+      border-radius:24px;
+      background:linear-gradient(135deg, #f27a1a, #ffb36c);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:96px;
+      box-shadow:inset 0 0 0 8px rgba(255,255,255,.16);
+      flex-shrink:0;
+    }
+    .side-banners{
+      display:grid;
+      gap:16px;
+    }
+    .banner{
+      background:#fff;
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      padding:18px;
+      min-height:122px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .banner.orange{
+      background:linear-gradient(135deg,#fff,#fff5ed);
+      border:1px solid #ffe1c9;
+    }
+    .banner.dark{
+      background:linear-gradient(135deg,#2d2d2d,#111);
+      color:#fff;
+    }
+    .banner h3{
+      margin:0 0 6px;
+      font-size:19px;
+    }
+    .banner p{
+      margin:0;
+      color:inherit;
+      opacity:.82;
+      font-size:13px;
+      line-height:1.5;
+    }
+    .banner .emoji{
+      font-size:52px;
+      flex-shrink:0;
+    }
+    .service-row{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+      margin-bottom:20px;
+    }
+    .service{
+      background:#fff;
+      border-radius:16px;
+      padding:16px;
+      box-shadow:var(--shadow);
+      display:flex;
+      gap:12px;
+      align-items:center;
+      min-height:84px;
+    }
+    .service .icon{
+      width:44px;
+      height:44px;
+      border-radius:12px;
+      background:#fff5ed;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:21px;
+      color:var(--primary);
+      flex-shrink:0;
+    }
+    .service b{
+      display:block;
+      margin-bottom:4px;
+      font-size:14px;
+    }
+    .service span{
+      display:block;
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.5;
+    }
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:12px;
+      margin:26px 0 14px;
+    }
+    .section-head h2{
+      margin:0;
+      font-size:28px;
+    }
+    .section-head p{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .filter-wrap{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .filter{
+      border:1px solid var(--border);
+      background:#fff;
+      color:#333;
+      border-radius:999px;
+      padding:10px 14px;
+      font-size:13px;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .filter.active{
+      background:var(--primary);
+      border-color:var(--primary);
+      color:#fff;
+    }
+    .products{
+      display:grid;
+      grid-template-columns:repeat(5, 1fr);
+      gap:16px;
+    }
+    .product{
+      background:var(--card);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      transition:transform .18s ease, box-shadow .18s ease;
+      position:relative;
+    }
+    .product:hover{
+      transform:translateY(-4px);
+      box-shadow:0 12px 28px rgba(0,0,0,.09);
+    }
+    .thumb{
+      height:200px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:72px;
+      position:relative;
+    }
+    .thumb.t1{background:linear-gradient(135deg,#ffe7d1,#fff4ea)}
+    .thumb.t2{background:linear-gradient(135deg,#e7f1ff,#f5f9ff)}
+    .thumb.t3{background:linear-gradient(135deg,#f0ecff,#faf8ff)}
+    .thumb.t4{background:linear-gradient(135deg,#e8fff1,#f4fff8)}
+    .thumb.t5{background:linear-gradient(135deg,#fff0f0,#fff9f9)}
+    .thumb.t6{background:linear-gradient(135deg,#fff8df,#fffdf6)}
+    .badge{
+      position:absolute;
+      top:12px;
+      left:12px;
+      background:var(--red);
+      color:#fff;
+      font-size:12px;
+      font-weight:700;
+      padding:6px 10px;
+      border-radius:999px;
+    }
+    .fav{
+      position:absolute;
+      top:12px;
+      right:12px;
+      width:34px;
+      height:34px;
+      border:none;
+      background:rgba(255,255,255,.92);
+      border-radius:50%;
+      cursor:pointer;
+      font-size:17px;
+      box-shadow:0 3px 12px rgba(0,0,0,.08);
+    }
+    .product-body{
+      padding:14px 14px 16px;
+    }
+    .brand{
+      font-size:12px;
+      color:var(--muted);
+      font-weight:700;
+      margin-bottom:6px;
+    }
+    .title{
+      font-size:14px;
+      line-height:1.45;
+      min-height:40px;
+      margin-bottom:8px;
+    }
+    .rating{
+      color:#ff9800;
+      font-size:13px;
+      margin-bottom:10px;
+    }
+    .rating span{
+      color:var(--muted);
+      margin-left:4px;
+    }
+    .price-row{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin-bottom:12px;
+      flex-wrap:wrap;
+    }
+    .old{
+      color:#999;
+      font-size:13px;
+      text-decoration:line-through;
+    }
+    .new{
+      font-size:20px;
+      font-weight:800;
+      color:var(--primary);
+    }
+    .cargo{
+      color:var(--green);
+      font-size:12px;
+      font-weight:700;
+      margin-bottom:12px;
+    }
+    .product button.add{
+      width:100%;
+      border:none;
+      background:var(--primary);
+      color:#fff;
+      border-radius:12px;
+      padding:12px 14px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .product button.add:hover{
+      background:var(--primary-dark);
+    }
+    .mini-campaigns{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      margin-top:24px;
+    }
+    .mini{
+      background:#fff;
+      border-radius:18px;
+      padding:20px;
+      box-shadow:var(--shadow);
+    }
+    .mini h3{
+      margin:0 0 8px;
+      font-size:20px;
+    }
+    .mini p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:14px;
+    }
+    .newsletter{
+      background:#fff;
+      border-radius:20px;
+      box-shadow:var(--shadow);
+      padding:26px;
+      margin-top:28px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .newsletter h3{
+      margin:0 0 8px;
+      font-size:26px;
+    }
+    .newsletter p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:14px;
+    }
+    .newsletter-form{
+      display:flex;
+      gap:10px;
+      width:100%;
+      max-width:460px;
+    }
+    .newsletter-form input{
+      flex:1;
+      border:1px solid var(--border);
+      background:#f8f8f8;
+      border-radius:12px;
+      padding:14px;
+      font-size:14px;
+      outline:none;
+    }
+    .newsletter-form button{
+      border:none;
+      background:var(--primary);
+      color:#fff;
+      border-radius:12px;
+      padding:14px 18px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    footer{
+      margin-top:34px;
+      background:#fff;
+      border-top:1px solid var(--border);
+    }
+    .footer-inner{
+      max-width:1260px;
+      margin:0 auto;
+      padding:24px 16px 36px;
+      color:#555;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      font-size:14px;
+    }
+
+    .cart-fab{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      z-index:70;
+      background:var(--primary);
+      color:#fff;
+      border:none;
+      border-radius:999px;
+      padding:14px 18px;
+      font-size:15px;
+      font-weight:800;
+      box-shadow:0 18px 30px rgba(242,122,26,.28);
+      cursor:pointer;
+    }
+    .cart-panel{
+      position:fixed;
+      top:0;
+      right:-420px;
+      width:390px;
+      max-width:100%;
+      height:100vh;
+      background:#fff;
+      z-index:80;
+      box-shadow:-8px 0 28px rgba(0,0,0,.12);
+      transition:right .24s ease;
+      display:flex;
+      flex-direction:column;
+    }
+    .cart-panel.open{right:0}
+    .cart-header{
+      padding:18px 18px 14px;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .cart-header h3{
+      margin:0;
+      font-size:22px;
+    }
+    .cart-header button{
+      width:36px;
+      height:36px;
+      border:none;
+      background:#f3f3f3;
+      border-radius:50%;
+      cursor:pointer;
+      font-size:18px;
+    }
+    .cart-items{
+      padding:16px;
+      overflow:auto;
+      flex:1;
+    }
+    .cart-item{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:10px;
+      align-items:center;
+    }
+    .cart-item small{color:var(--muted)}
+    .remove{
+      border:none;
+      background:#fff1f0;
+      color:#d93025;
+      padding:8px 10px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .cart-footer{
+      padding:16px;
+      border-top:1px solid var(--border);
+      background:#fff;
+    }
+    .cart-footer .sum{
+      display:flex;
+      justify-content:space-between;
+      font-size:18px;
+      font-weight:800;
+      margin-bottom:12px;
+    }
+    .cart-footer button{
+      width:100%;
+      border:none;
+      background:var(--primary);
+      color:#fff;
+      padding:14px;
+      border-radius:12px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.35);
+      opacity:0;
+      visibility:hidden;
+      z-index:75;
+      transition:all .2s ease;
+    }
+    .overlay.show{
+      opacity:1;
+      visibility:visible;
+    }
+    .empty{
+      color:var(--muted);
+      text-align:center;
+      margin-top:50px;
+    }
+    .notice{
+      margin-top:10px;
+      color:var(--green);
+      font-size:14px;
+      font-weight:700;
+    }
+
+    @media (max-width: 1100px){
+      .products{grid-template-columns:repeat(4,1fr)}
+      .hero{grid-template-columns:1fr}
+      .service-row{grid-template-columns:repeat(2,1fr)}
+      .mini-campaigns{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 780px){
+      .header-inner{
+        flex-wrap:wrap;
+      }
+      .logo{font-size:24px}
+      .search{
+        order:3;
+        width:100%;
+      }
+      .hero-main{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .hero-visual{
+        width:100%;
+        height:160px;
+        font-size:78px;
+      }
+      .products{grid-template-columns:repeat(2,1fr)}
+      .service-row{grid-template-columns:1fr 1fr}
+      .newsletter{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .newsletter-form{
+        max-width:none;
+      }
+      .mini-campaigns{grid-template-columns:1fr}
+    }
+    @media (max-width: 520px){
+      .products{grid-template-columns:1fr 1fr; gap:12px}
+      .thumb{height:150px;font-size:54px}
+      .title{font-size:13px; min-height:38px}
+      .new{font-size:18px}
+      .hero-text h1{font-size:30px}
+      .section-head{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .service-row{grid-template-columns:1fr}
+      .header-actions{
+        width:100%;
+        justify-content:space-between;
+      }
+      .newsletter-form{
+        flex-direction:column;
+      }
+      .cart-fab{
+        right:12px;
+        bottom:12px;
+        padding:13px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">Hızlı teslimat • Güvenli ödeme • Ücretsiz iade</div>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo">PazarGo</a>
+      <div class="search">
+        <input type="text" placeholder="Ürün, kategori veya marka ara..." />
+        <button>Ara</button>
+      </div>
+      <div class="header-actions">
+        <button class="action-btn">👤 Giriş Yap</button>
+        <button class="action-btn">❤️ Favoriler</button>
+        <button class="action-btn" id="topCartBtn">🛒 Sepet <span id="topCartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="categories">
+    <div class="categories-inner">
+      <a href="#" class="active">Kadın</a>
+      <a href="#">Erkek</a>
+      <a href="#">Anne & Çocuk</a>
+      <a href="#">Ev & Yaşam</a>
+      <a href="#">Elektronik</a>
+      <a href="#">Süpermarket</a>
+      <a href="#">Kozmetik</a>
+      <a href="#">Ayakkabı & Çanta</a>
+      <a href="#">Spor</a>
+      <a href="#">Çok Satanlar</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-main">
+        <div class="hero-text">
+          <span class="tag">YENİ SEZON • ÖZEL FIRSATLAR</span>
+          <h1>Trendyol hissiyatında<br>modern mağaza demosu</h1>
+          <p>Bu çalışma; pazaryeri mantığında, kampanyalı ürün listesi ve modern kart tasarımıyla hazırlanmış örnek bir satış arayüzüdür. Satmak için demoya çevirebilir, sonra müşteriye göre özelleştirebilirsin.</p>
+          <a href="#urunler" class="cta">Ürünleri İncele</a>
+        </div>
+        <div class="hero-visual">🛍️</div>
+      </div>
+      <div class="side-banners">
+        <div class="banner orange">
+          <div>
+            <h3>Sepette ekstra %15 indirim</h3>
+            <p>Belirli ürünlerde kampanya fırsatını kaçırma.</p>
+          </div>
+          <div class="emoji">🏷️</div>
+        </div>
+        <div class="banner dark">
+          <div>
+            <h3>Bugüne özel hızlı kargo</h3>
+            <p>Seçili ürünlerde aynı gün kargoda.</p>
+          </div>
+          <div class="emoji">⚡</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-row">
+      <div class="service">
+        <div class="icon">🚚</div>
+        <div><b>Hızlı Teslimat</b><span>Aynı gün kargo seçenekleri</span></div>
+      </div>
+      <div class="service">
+        <div class="icon">🔒</div>
+        <div><b>Güvenli Ödeme</b><span>Korunan ödeme altyapısı</span></div>
+      </div>
+      <div class="service">
+        <div class="icon">↩️</div>
+        <div><b>Kolay İade</b><span>14 gün içinde rahat iade</span></div>
+      </div>
+      <div class="service">
+        <div class="icon">💬</div>
+        <div><b>Canlı Destek</b><span>7/24 müşteri yardım hattı</span></div>
+      </div>
+    </section>
+
+    <section id="urunler">
+      <div class="section-head">
+        <div>
+          <h2>Öne çıkan ürünler</h2>
+          <p>Kampanyalı, yüksek puanlı ve örnek kart görünümüne sahip ürünler</p>
+        </div>
+        <div class="filter-wrap">
+          <button class="filter active" data-filter="all">Tümü</button>
+          <button class="filter" data-filter="giyim">Giyim</button>
+          <button class="filter" data-filter="aksesuar">Aksesuar</button>
+          <button class="filter" data-filter="teknoloji">Teknoloji</button>
+        </div>
+      </div>
+
+      <div class="products" id="productGrid">
+        <article class="product" data-category="giyim" data-name="Oversize Premium Tişört" data-price="649">
+          <div class="thumb t1">
+            <span class="badge">%18 İndirim</span>
+            <button class="fav">♡</button>
+            👕
+          </div>
+          <div class="product-body">
+            <div class="brand">ModaLab</div>
+            <div class="title">Oversize Premium Tişört • Yumuşak doku • Unisex kesim</div>
+            <div class="rating">★★★★★ <span>(1.241)</span></div>
+            <div class="price-row"><span class="old">789 TL</span><span class="new">649 TL</span></div>
+            <div class="cargo">Kargo Bedava</div>
+            <button class="add">Sepete Ekle</button>
+          </div>
+        </article>
+
+        <article class="product" data-category="aksesuar" data-name="Retro Güneş Gözlüğü" data-price="549">
+          <div class="thumb t5">
+            <span class="badge">%12 İndirim</span>
+            <button class="fav">♡</button>
+            🕶️
+          </div>
+          <div class="product-body">
+            <div class="brand">Urban Glass</div>
+            <div class="title">Retro Güneş Gözlüğü • UV400 koruma • Hafif çerçeve</div>
+            <div class="rating">★★★★☆ <span>(836)</span></div>
+            <div class="price-row"><span class="old">629 TL</span><span class="new">549 TL</span></div>
+            <div class="cargo">Hızlı Teslimat</div>
+            <button class="add">Sepete Ekle</button>
+          </div>
+        </article>
+
+        <article class="product" data-category="teknoloji" data-name="Akıllı Saat" data-price="2199">
+          <div class="thumb t3">
+            <span class="badge">%10 İndirim</span>
+            <button class="fav">♡</button>
+            ⌚
+          </div>
+          <div class="product-body">
+            <div class="brand">TechWear</div>
+            <div class="title">Akıllı Saat • Nabız ölçer • 7 gün pil ömrü • AMOLED ekran</div>
+            <div class="rating">★★★★★ <span>(2.104)</span></div>
+            <div class="price-row"><span class="old">2.449 TL</span><span class="new">2.199 TL</span></div>
+            <div class="cargo">Kuponlu Ürün</div>
+            <button class="add">Sepete Ekle</button>
+          </div>
+        </article>
+
+        <article class="product" data-category="giyim" data-name="Basic Hoodie" data-price="1099">
+          <div class="thumb t4">
+            <span class="badge">Yeni</span>
+            <button class="fav">♡</button>
+            🧥
+          </div>
+          <div class="product-body">
+            <div class="brand">NorthHill</div>
+            <div class="title">Basic Hoodie • Kalın kumaş • Rahat kalıp • Mevsimlik kullanım</div>
+            <div class="rating">★★★★★ <span>(927)</span></div>
+            <div class="price-row"><span class="new">1.099 TL</span></div>
+            <div class="cargo">Çok Satan</div>
+            <button class="add">Sepete Ekle</button>
+          </div>
+        </article>
+
+        <article class="product" data-category="aksesuar" data-name="Sırt Çantası" data-price="899">
+          <div class="thumb t6">
+            <span class="badge">%20 İndirim</span>
+            <button class="fav">♡</button>
+            🎒
+          </div>
+          <div class="product-body">
+            <div class="brand">CarryNow</div>
+            <div class="title">Şehir Tipi Sırt Çantası • Suya dayanıklı yüzey • Çok gözlü tasarım</div>
+            <div class="rating">★★★★☆ <span>(554)</span></div>
+            <div class="price-row"><span class="old">1.129 TL</span><span class="new">899 TL</span></div>
+            <div class="cargo">Bugün Kargoda</div>
+            <button class="add">Sepete Ekle</button>
+          </div>
+        </article>
+
+        <article class="product" data-category="teknoloji" data-name="Kablosuz Kulaklık" data-price="1299">
+          <div class="thumb t2">
+            <span class="badge">%14 İndirim</span>
+            <button class="fav">♡</button>
+            🎧
+          </div>
+          <div class="product-body">
+            <div class="brand">BeatSound</div>
+            <div class="title">Kablosuz Kulaklık • Gürültü engelleme • Net mikrofon • Hızlı şarj</div>
+            <div class="rating">★★★★★ <span>(1.688)</span></div>
+            <div class="price-row"><span class="old">1.499 TL</span><span class="new">1.299 TL</span></div>
+            <div class="cargo">Kargo Bedava</div>
+            <button class="add">Sepete Ekle</button>
+          </div>
+        </article>
+
+        <article class="product" data-category="giyim" data-name="Kadın Sneaker" data-price="1499">
+          <div class="thumb t1">
+            <span class="badge">%16 İndirim</span>
+            <button class="fav">♡</button>
+            👟
+          </div>
+          <div class="product-body">
+            <div class="brand">UrbanStep</div>
+            <div class="title">Kadın Sneaker • Hafif taban • Günlük kombinlere uygun rahat yapı</div>
+            <div class="rating">★★★★★ <span>(1.032)</span></div>
+            <div class="price-row"><span class="old">1.789 TL</span><span class="new">1.499 TL</span></div>
+            <div class="cargo">Avantajlı Ürün</div>
+            <button class="add">Sepete Ekle</button>
+          </div>
+        </article>
+
+        <article class="product" data-category="aksesuar" data-name="Parfüm Seti" data-price="749">
+          <div class="thumb t5">
+            <span class="badge">%22 İndirim</span>
+            <button class="fav">♡</button>
+            🧴
+          </div>
+          <div class="product-body">
+            <div class="brand">Scent Lab</div>
+            <div class="title">Parfüm Seti • Kalıcı koku • Günlük ve özel gün kullanımına uygun</div>
+            <div class="rating">★★★★☆ <span>(743)</span></div>
+            <div class="price-row"><span class="old">959 TL</span><span class="new">749 TL</span></div>
+            <div class="cargo">Hızlı Teslimat</div>
+            <button class="add">Sepete Ekle</button>
+          </div>
+        </article>
+
+        <article class="product" data-category="teknoloji" data-name="Bluetooth Hoparlör" data-price="999">
+          <div class="thumb t3">
+            <span class="badge">Yeni</span>
+            <button class="fav">♡</button>
+            🔊
+          </div>
+          <div class="product-body">
+            <div class="brand">WaveBox</div>
+            <div class="title">Bluetooth Hoparlör • Güçlü bas • Taşınabilir yapı • Uzun pil süresi</div>
+            <div class="rating">★★★★★ <span>(490)</span></div>
+            <div class="price-row"><span class="new">999 TL</span></div>
+            <div class="cargo">Çok Satan</div>
+            <button class="add">Sepete Ekle</button>
+          </div>
+        </article>
+
+        <article class="product" data-category="giyim" data-name="Şık Elbise" data-price="1349">
+          <div class="thumb t4">
+            <span class="badge">%11 İndirim</span>
+            <button class="fav">♡</button>
+            👗
+          </div>
+          <div class="product-body">
+            <div class="brand">Viena</div>
+            <div class="title">Şık Elbise • Zarif duruş • Yumuşak kumaş • Günlük veya davet kullanımına uygun</div>
+            <div class="rating">★★★★☆ <span>(611)</span></div>
+            <div class="price-row"><span class="old">1.519 TL</span><span class="new">1.349 TL</span></div>
+            <div class="cargo">Kuponlu Ürün</div>
+            <button class="add">Sepete Ekle</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mini-campaigns">
+      <div class="mini">
+        <h3>Butik mağazalar için ideal</h3>
+        <p>Bu demo; müşteri bulmak, tasarım göstermek ve hızlıca satış yapmak için başlangıç olarak kullanılabilir.</p>
+      </div>
+      <div class="mini">
+        <h3>Tek dosyada çalışır</h3>
+        <p>CSS ve JavaScript aynı dosyanın içinde olduğu için telefonda açarken önceki gibi stil kayması yaşama ihtimali çok daha düşüktür.</p>
+      </div>
+      <div class="mini">
+        <h3>Kolay özelleştirme</h3>
+        <p>Logo, ürünler, renkler, kategori isimleri ve iletişim alanları birkaç dakikada değiştirilebilir.</p>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div>
+        <h3>Fırsatları kaçırma</h3>
+        <p>Kampanya ve yeni ürünlerden haberdar olmak için demo abonelik alanını kullanabilirsin.</p>
+        <div class="notice" id="notice"></div>
+      </div>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" required placeholder="E-posta adresin" />
+        <button type="submit">Abone Ol</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#f27a1a">PazarGo Demo</strong> • Trendyol esintili modern mağaza tasarımı</div>
+      <div>© 2026 Demo arayüz • Gerçek ödeme içermez</div>
+    </div>
+  </footer>
+
+  <button class="cart-fab" id="cartFab">🛒 Sepet (<span id="cartCount">0</span>)</button>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3>Sepetim</h3>
+      <button id="closeCart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty">Sepet şu an boş.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="sum"><span>Toplam</span><span id="cartTotal">0 TL</span></div>
+      <button id="checkoutBtn">Siparişi Tamamla</button>
+    </div>
+  </aside>
+
+  <script>
+    const cart = [];
+    const cartPanel = document.getElementById('cartPanel');
+    const overlay = document.getElementById('overlay');
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const cartCount = document.getElementById('cartCount');
+    const topCartCount = document.getElementById('topCartCount');
+
+    function openCart(){
+      cartPanel.classList.add('open');
+      overlay.classList.add('show');
+    }
+    function closeCart(){
+      cartPanel.classList.remove('open');
+      overlay.classList.remove('show');
+    }
+
+    document.getElementById('cartFab').addEventListener('click', openCart);
+    document.getElementById('topCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCart').addEventListener('click', closeCart);
+    overlay.addEventListener('click', closeCart);
+
+    function renderCart(){
+      cartCount.textContent = cart.length;
+      topCartCount.textContent = cart.length;
+      if(!cart.length){
+        cartItems.innerHTML = '<p class="empty">Sepet şu an boş.</p>';
+        cartTotal.textContent = '0 TL';
+        return;
+      }
+      cartItems.innerHTML = cart.map((item, index) => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong><br>
+            <small>${item.price.toLocaleString('tr-TR')} TL</small>
+          </div>
+          <button class="remove" onclick="removeItem(${index})">Sil</button>
+        </div>
+      `).join('');
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      cartTotal.textContent = total.toLocaleString('tr-TR') + ' TL';
+    }
+
+    window.removeItem = function(index){
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    document.querySelectorAll('.add').forEach(button => {
+      button.addEventListener('click', () => {
+        const product = button.closest('.product');
+        cart.push({
+          name: product.dataset.name,
+          price: Number(product.dataset.price)
+        });
+        renderCart();
+        openCart();
+        const original = button.textContent;
+        button.textContent = 'Eklendi ✓';
+        setTimeout(() => button.textContent = original, 900);
+      });
+    });
+
+    document.querySelectorAll('.filter').forEach(filterBtn => {
+      filterBtn.addEventListener('click', () => {
+        document.querySelectorAll('.filter').forEach(x => x.classList.remove('active'));
+        filterBtn.classList.add('active');
+        const filter = filterBtn.dataset.filter;
+        document.querySelectorAll('.product').forEach(product => {
+          const visible = filter === 'all' || product.dataset.category === filter;
+          product.style.display = visible ? 'block' : 'none';
+        });
+      });
+    });
+
+    document.querySelectorAll('.fav').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+        btn.style.color = btn.textContent === '♥' ? '#f27a1a' : '#111';
+      });
+    });
+
+    document.getElementById('newsletterForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('notice').textContent = 'Teşekkürler! Demo abonelik kaydın alındı.';
+      this.reset();
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if(!cart.length){
+        alert('Sepetin boş.');
+        return;
+      }
+      alert('Bu bir demo mağazadır. Gerçek ödeme sistemi bağlı değildir.');
+    });
+  </script>
+</body>
+</html>
